@@ -1,0 +1,263 @@
+./main:     file format elf32-i386
+
+
+Disassembly of section .init:
+
+08049000 <_init>:
+ 8049000:       53                      push   %ebx
+ 8049001:       83 ec 08                sub    $0x8,%esp
+ 8049004:       e8 a7 00 00 00          call   80490b0 <__x86.get_pc_thunk.bx>
+ 8049009:       81 c3 eb 2f 00 00       add    $0x2feb,%ebx
+ 804900f:       8b 83 fc ff ff ff       mov    -0x4(%ebx),%eax
+ 8049015:       85 c0                   test   %eax,%eax
+ 8049017:       74 02                   je     804901b <_init+0x1b>
+ 8049019:       ff d0                   call   *%eax
+ 804901b:       83 c4 08                add    $0x8,%esp
+ 804901e:       5b                      pop    %ebx
+ 804901f:       c3                      ret
+
+Disassembly of section .plt:
+
+08049020 <__libc_start_main@plt-0x10>:
+ 8049020:       ff 35 f8 bf 04 08       push   0x804bff8
+ 8049026:       ff 25 fc bf 04 08       jmp    *0x804bffc
+ 804902c:       00 00                   add    %al,(%eax)
+        ...
+
+08049030 <__libc_start_main@plt>:
+ 8049030:       ff 25 00 c0 04 08       jmp    *0x804c000
+ 8049036:       68 00 00 00 00          push   $0x0
+ 804903b:       e9 e0 ff ff ff          jmp    8049020 <_init+0x20>
+
+08049040 <printf@plt>:
+ 8049040:       ff 25 04 c0 04 08       jmp    *0x804c004
+ 8049046:       68 08 00 00 00          push   $0x8
+ 804904b:       e9 d0 ff ff ff          jmp    8049020 <_init+0x20>
+
+08049050 <puts@plt>:
+ 8049050:       ff 25 08 c0 04 08       jmp    *0x804c008
+ 8049056:       68 10 00 00 00          push   $0x10
+ 804905b:       e9 c0 ff ff ff          jmp    8049020 <_init+0x20>
+
+Disassembly of section .text:
+
+08049060 <_start>:
+ 8049060:       31 ed                   xor    %ebp,%ebp
+ 8049062:       5e                      pop    %esi
+ 8049063:       89 e1                   mov    %esp,%ecx
+ 8049065:       83 e4 f0                and    $0xfffffff0,%esp
+ 8049068:       50                      push   %eax
+ 8049069:       54                      push   %esp
+ 804906a:       52                      push   %edx
+ 804906b:       e8 19 00 00 00          call   8049089 <_start+0x29>
+ 8049070:       81 c3 84 2f 00 00       add    $0x2f84,%ebx
+ 8049076:       6a 00                   push   $0x0
+ 8049078:       6a 00                   push   $0x0
+ 804907a:       51                      push   %ecx
+ 804907b:       56                      push   %esi
+ 804907c:       8d 83 99 d0 ff ff       lea    -0x2f67(%ebx),%eax
+ 8049082:       50                      push   %eax
+ 8049083:       e8 a8 ff ff ff          call   8049030 <__libc_start_main@plt>
+ 8049088:       f4                      hlt
+ 8049089:       8b 1c 24                mov    (%esp),%ebx
+ 804908c:       c3                      ret
+
+0804908d <__wrap_main>:
+ 804908d:       e9 4f 01 00 00          jmp    80491e1 <main>
+ 8049092:       66 90                   xchg   %ax,%ax
+ 8049094:       66 90                   xchg   %ax,%ax
+ 8049096:       66 90                   xchg   %ax,%ax
+ 8049098:       66 90                   xchg   %ax,%ax
+ 804909a:       66 90                   xchg   %ax,%ax
+ 804909c:       66 90                   xchg   %ax,%ax
+ 804909e:       66 90                   xchg   %ax,%ax
+
+080490a0 <_dl_relocate_static_pie>:
+ 80490a0:       c3                      ret
+ 80490a1:       66 90                   xchg   %ax,%ax
+ 80490a3:       66 90                   xchg   %ax,%ax
+ 80490a5:       66 90                   xchg   %ax,%ax
+ 80490a7:       66 90                   xchg   %ax,%ax
+ 80490a9:       66 90                   xchg   %ax,%ax
+ 80490ab:       66 90                   xchg   %ax,%ax
+ 80490ad:       66 90                   xchg   %ax,%ax
+ 80490af:       90                      nop
+
+080490b0 <__x86.get_pc_thunk.bx>:
+ 80490b0:       8b 1c 24                mov    (%esp),%ebx
+ 80490b3:       c3                      ret
+ 80490b4:       66 90                   xchg   %ax,%ax
+ 80490b6:       66 90                   xchg   %ax,%ax
+ 80490b8:       66 90                   xchg   %ax,%ax
+ 80490ba:       66 90                   xchg   %ax,%ax
+ 80490bc:       66 90                   xchg   %ax,%ax
+ 80490be:       66 90                   xchg   %ax,%ax
+
+080490c0 <deregister_tm_clones>:
+ 80490c0:       b8 14 c0 04 08          mov    $0x804c014,%eax
+ 80490c5:       3d 14 c0 04 08          cmp    $0x804c014,%eax
+ 80490ca:       74 24                   je     80490f0 <deregister_tm_clones+0x30>
+ 80490cc:       b8 00 00 00 00          mov    $0x0,%eax
+ 80490d1:       85 c0                   test   %eax,%eax
+ 80490d3:       74 1b                   je     80490f0 <deregister_tm_clones+0x30>
+ 80490d5:       55                      push   %ebp
+ 80490d6:       89 e5                   mov    %esp,%ebp
+ 80490d8:       83 ec 14                sub    $0x14,%esp
+ 80490db:       68 14 c0 04 08          push   $0x804c014
+ 80490e0:       ff d0                   call   *%eax
+ 80490e2:       83 c4 10                add    $0x10,%esp
+ 80490e5:       c9                      leave
+ 80490e6:       c3                      ret
+ 80490e7:       2e 8d b4 26 00 00 00    lea    %cs:0x0(%esi,%eiz,1),%esi
+ 80490ee:       00
+ 80490ef:       90                      nop
+ 80490f0:       c3                      ret
+ 80490f1:       2e 8d b4 26 00 00 00    lea    %cs:0x0(%esi,%eiz,1),%esi
+ 80490f8:       00
+ 80490f9:       8d b4 26 00 00 00 00    lea    0x0(%esi,%eiz,1),%esi
+
+08049100 <register_tm_clones>:
+ 8049100:       b8 14 c0 04 08          mov    $0x804c014,%eax
+ 8049105:       2d 14 c0 04 08          sub    $0x804c014,%eax
+ 804910a:       89 c2                   mov    %eax,%edx
+ 804910c:       c1 e8 1f                shr    $0x1f,%eax
+ 804910f:       c1 fa 02                sar    $0x2,%edx
+ 8049112:       01 d0                   add    %edx,%eax
+ 8049114:       d1 f8                   sar    $1,%eax
+ 8049116:       74 20                   je     8049138 <register_tm_clones+0x38>
+ 8049118:       ba 00 00 00 00          mov    $0x0,%edx
+ 804911d:       85 d2                   test   %edx,%edx
+ 804911f:       74 17                   je     8049138 <register_tm_clones+0x38>
+ 8049121:       55                      push   %ebp
+ 8049122:       89 e5                   mov    %esp,%ebp
+ 8049124:       83 ec 10                sub    $0x10,%esp
+ 8049127:       50                      push   %eax
+ 8049128:       68 14 c0 04 08          push   $0x804c014
+ 804912d:       ff d2                   call   *%edx
+ 804912f:       83 c4 10                add    $0x10,%esp
+ 8049132:       c9                      leave
+ 8049133:       c3                      ret
+ 8049134:       8d 74 26 00             lea    0x0(%esi,%eiz,1),%esi
+ 8049138:       c3                      ret
+ 8049139:       8d b4 26 00 00 00 00    lea    0x0(%esi,%eiz,1),%esi
+
+08049140 <__do_global_dtors_aux>:
+ 8049140:       f3 0f 1e fb             endbr32
+ 8049144:       80 3d 14 c0 04 08 00    cmpb   $0x0,0x804c014
+ 804914b:       75 1b                   jne    8049168 <__do_global_dtors_aux+0x28>
+ 804914d:       55                      push   %ebp
+ 804914e:       89 e5                   mov    %esp,%ebp
+ 8049150:       83 ec 08                sub    $0x8,%esp
+ 8049153:       e8 68 ff ff ff          call   80490c0 <deregister_tm_clones>
+ 8049158:       c6 05 14 c0 04 08 01    movb   $0x1,0x804c014
+ 804915f:       c9                      leave
+ 8049160:       c3                      ret
+ 8049161:       8d b4 26 00 00 00 00    lea    0x0(%esi,%eiz,1),%esi
+ 8049168:       c3                      ret
+ 8049169:       8d b4 26 00 00 00 00    lea    0x0(%esi,%eiz,1),%esi
+
+08049170 <frame_dummy>:
+ 8049170:       f3 0f 1e fb             endbr32
+ 8049174:       eb 8a                   jmp    8049100 <register_tm_clones>
+
+08049176 <swap_add>:
+ 8049176:       55                      push   %ebp
+ 8049177:       89 e5                   mov    %esp,%ebp
+ 8049179:       83 ec 10                sub    $0x10,%esp
+ 804917c:       8b 45 08                mov    0x8(%ebp),%eax
+ 804917f:       8b 00                   mov    (%eax),%eax
+ 8049181:       89 45 fc                mov    %eax,-0x4(%ebp)
+ 8049184:       8b 45 0c                mov    0xc(%ebp),%eax
+ 8049187:       8b 00                   mov    (%eax),%eax
+ 8049189:       89 45 f8                mov    %eax,-0x8(%ebp)
+ 804918c:       8b 45 08                mov    0x8(%ebp),%eax
+ 804918f:       8b 55 f8                mov    -0x8(%ebp),%edx
+ 8049192:       89 10                   mov    %edx,(%eax)
+ 8049194:       8b 45 0c                mov    0xc(%ebp),%eax
+ 8049197:       8b 55 fc                mov    -0x4(%ebp),%edx
+ 804919a:       89 10                   mov    %edx,(%eax)
+ 804919c:       8b 55 fc                mov    -0x4(%ebp),%edx
+ 804919f:       8b 45 f8                mov    -0x8(%ebp),%eax
+ 80491a2:       01 d0                   add    %edx,%eax
+ 80491a4:       c9                      leave
+ 80491a5:       c3                      ret
+
+080491a6 <caller>:
+ 80491a6:       55                      push   %ebp
+ 80491a7:       89 e5                   mov    %esp,%ebp
+ 80491a9:       83 ec 10                sub    $0x10,%esp
+ 80491ac:       c7 45 f4 7b 00 00 00    movl   $0x7b,-0xc(%ebp)
+ 80491b3:       c7 45 f0 c8 01 00 00    movl   $0x1c8,-0x10(%ebp)
+ 80491ba:       8d 45 f0                lea    -0x10(%ebp),%eax
+ 80491bd:       50                      push   %eax
+ 80491be:       8d 45 f4                lea    -0xc(%ebp),%eax
+ 80491c1:       50                      push   %eax
+ 80491c2:       e8 af ff ff ff          call   8049176 <swap_add>
+ 80491c7:       83 c4 08                add    $0x8,%esp
+ 80491ca:       89 45 fc                mov    %eax,-0x4(%ebp)
+ 80491cd:       8b 55 f4                mov    -0xc(%ebp),%edx
+ 80491d0:       8b 45 f0                mov    -0x10(%ebp),%eax
+ 80491d3:       29 c2                   sub    %eax,%edx
+ 80491d5:       89 55 f8                mov    %edx,-0x8(%ebp)
+ 80491d8:       8b 45 fc                mov    -0x4(%ebp),%eax
+ 80491db:       0f af 45 f8             imul   -0x8(%ebp),%eax
+ 80491df:       c9                      leave
+ 80491e0:       c3                      ret
+
+080491e1 <main>:
+ 80491e1:       8d 4c 24 04             lea    0x4(%esp),%ecx
+ 80491e5:       83 e4 f0                and    $0xfffffff0,%esp
+ 80491e8:       ff 71 fc                push   -0x4(%ecx)
+ 80491eb:       55                      push   %ebp
+ 80491ec:       89 e5                   mov    %esp,%ebp
+ 80491ee:       51                      push   %ecx
+ 80491ef:       83 ec 14                sub    $0x14,%esp
+ 80491f2:       83 ec 0c                sub    $0xc,%esp
+ 80491f5:       68 08 a0 04 08          push   $0x804a008
+ 80491fa:       e8 51 fe ff ff          call   8049050 <puts@plt>
+ 80491ff:       83 c4 10                add    $0x10,%esp
+ 8049202:       c7 45 f0 7b 00 00 00    movl   $0x7b,-0x10(%ebp)
+ 8049209:       c7 45 ec c8 01 00 00    movl   $0x1c8,-0x14(%ebp)
+ 8049210:       83 ec 08                sub    $0x8,%esp
+ 8049213:       8d 45 ec                lea    -0x14(%ebp),%eax
+ 8049216:       50                      push   %eax
+ 8049217:       8d 45 f0                lea    -0x10(%ebp),%eax
+ 804921a:       50                      push   %eax
+ 804921b:       e8 56 ff ff ff          call   8049176 <swap_add>
+ 8049220:       83 c4 10                add    $0x10,%esp
+ 8049223:       89 45 f4                mov    %eax,-0xc(%ebp)
+ 8049226:       83 ec 08                sub    $0x8,%esp
+ 8049229:       ff 75 f4                push   -0xc(%ebp)
+ 804922c:       68 3c a0 04 08          push   $0x804a03c
+ 8049231:       e8 0a fe ff ff          call   8049040 <printf@plt>
+ 8049236:       83 c4 10                add    $0x10,%esp
+ 8049239:       8b 55 ec                mov    -0x14(%ebp),%edx
+ 804923c:       8b 45 f0                mov    -0x10(%ebp),%eax
+ 804923f:       83 ec 04                sub    $0x4,%esp
+ 8049242:       52                      push   %edx
+ 8049243:       50                      push   %eax
+ 8049244:       68 6c a0 04 08          push   $0x804a06c
+ 8049249:       e8 f2 fd ff ff          call   8049040 <printf@plt>
+ 804924e:       83 c4 10                add    $0x10,%esp
+ 8049251:       e8 50 ff ff ff          call   80491a6 <caller>
+ 8049256:       83 ec 08                sub    $0x8,%esp
+ 8049259:       50                      push   %eax
+ 804925a:       68 9c a0 04 08          push   $0x804a09c
+ 804925f:       e8 dc fd ff ff          call   8049040 <printf@plt>
+ 8049264:       83 c4 10                add    $0x10,%esp
+ 8049267:       b8 00 00 00 00          mov    $0x0,%eax
+ 804926c:       8b 4d fc                mov    -0x4(%ebp),%ecx
+ 804926f:       c9                      leave
+ 8049270:       8d 61 fc                lea    -0x4(%ecx),%esp
+ 8049273:       c3                      ret
+
+Disassembly of section .fini:
+
+08049274 <_fini>:
+ 8049274:       53                      push   %ebx
+ 8049275:       83 ec 08                sub    $0x8,%esp
+ 8049278:       e8 33 fe ff ff          call   80490b0 <__x86.get_pc_thunk.bx>
+ 804927d:       81 c3 77 2d 00 00       add    $0x2d77,%ebx
+ 8049283:       83 c4 08                add    $0x8,%esp
+ 8049286:       5b                      pop    %ebx
+ 8049287:       c3                      ret

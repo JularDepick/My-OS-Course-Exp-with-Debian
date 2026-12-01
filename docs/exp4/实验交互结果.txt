@@ -1,0 +1,116 @@
+debian@debian:~/osexp/exp4$ ls -a
+.  ..  gdbcmds.txt  main  main.c  test11_1.txt
+debian@debian:~/osexp/exp4$ gdb ./main -q
+Reading symbols from ./main...
+(gdb) b caller
+Breakpoint 1 at 0x80491ac: file main.c, line 17.
+(gdb) b swap_add
+Breakpoint 2 at 0x804917c: file main.c, line 8.
+(gdb) ignore 2 1
+Will ignore next crossing of breakpoint 2.
+(gdb) r
+Starting program: /home/debian/osexp/exp4/main
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+=== 实验4 程序的机器级表示：过程 ===
+
+[过程调用] swap_add(&arg1, &arg2) = 579
+[过程调用] 返回后 arg1 = 456, arg2 = 123
+
+Breakpoint 1, caller () at main.c:17
+17          int arg1 = 123;
+(gdb) ni
+18          int arg2 = 456;
+(gdb) ni
+19          int sum = swap_add(&arg1, &arg2);
+(gdb) ni
+0x080491bd      19          int sum = swap_add(&arg1, &arg2);
+(gdb) ni
+0x080491be      19          int sum = swap_add(&arg1, &arg2);
+(gdb) ni
+0x080491c1      19          int sum = swap_add(&arg1, &arg2);
+(gdb) ni
+0x080491c2      19          int sum = swap_add(&arg1, &arg2);
+(gdb) i r ebp esp eip
+ebp            0xffffd408          0xffffd408
+esp            0xffffd3f0          0xffffd3f0
+eip            0x80491c2           0x80491c2 <caller+28>
+(gdb) x/16wx $esp-16
+0xffffd3e0:     0xf7fafd40      0x0804a06c      0xffffd404      0x00000000
+0xffffd3f0:     0xffffd3fc      0xffffd3f8      0x000001c8      0x0000007b
+0xffffd400:     0x0804a06c      0x000001c8      0xffffd428      0x08049256
+0xffffd410:     0xf7fbf400      0x0000007b      0x000001c8      0x00000243
+(gdb) c
+Continuing.
+
+Breakpoint 2, swap_add (xp=0xffffd3fc, yp=0xffffd3f8) at main.c:8
+8           int x = *xp;
+(gdb) ni
+0x0804917f      8           int x = *xp;
+(gdb) ni
+0x08049181      8           int x = *xp;
+(gdb) ni
+9           int y = *yp;
+(gdb) ni
+0x08049187      9           int y = *yp;
+(gdb) ni
+0x08049189      9           int y = *yp;
+(gdb) ni
+10          *xp = y;
+(gdb) i r ebp esp eip
+ebp            0xffffd3e8          0xffffd3e8
+esp            0xffffd3d8          0xffffd3d8
+eip            0x804918c           0x804918c <swap_add+22>
+(gdb) x/16wx $esp-16
+0xffffd3c8:     0xf7de1969      0xf7faee14      0x0804bf04      0xf7ffcb60
+0xffffd3d8:     0xffffd428      0xf7dd6fb5      0x000001c8      0x0000007b
+0xffffd3e8:     0xffffd408      0x080491c7      0xffffd3fc      0xffffd3f8
+0xffffd3f8:     0x000001c8      0x0000007b      0x0804a06c      0x000001c8
+(gdb) bt
+#0  swap_add (xp=0xffffd3fc, yp=0xffffd3f8) at main.c:10
+#1  0x080491c7 in caller () at main.c:19
+#2  0x08049256 in main () at main.c:35
+(gdb) i f
+Stack level 0, frame at 0xffffd3f0:
+ eip = 0x804918c in swap_add (main.c:10); saved eip = 0x80491c7
+ called by frame at 0xffffd410
+ source language c.
+ Arglist at 0xffffd3e8, args: xp=0xffffd3fc, yp=0xffffd3f8
+ Locals at 0xffffd3e8, Previous frame's sp is 0xffffd3f0
+ Saved registers:
+  ebp at 0xffffd3e8, eip at 0xffffd3ec
+(gdb) finish
+Run till exit from #0  swap_add (xp=0xffffd3fc, yp=0xffffd3f8) at main.c:10
+0x080491c7 in caller () at main.c:19
+19          int sum = swap_add(&arg1, &arg2);
+Value returned is $1 = 579
+(gdb) i r eax ebp esp
+eax            0x243               579
+ebp            0xffffd408          0xffffd408
+esp            0xffffd3f0          0xffffd3f0
+(gdb) x/16wx $esp-16
+0xffffd3e0:     0x000001c8      0x0000007b      0xffffd408      0x080491c7
+0xffffd3f0:     0xffffd3fc      0xffffd3f8      0x0000007b      0x000001c8
+0xffffd400:     0x0804a06c      0x000001c8      0xffffd428      0x08049256
+0xffffd410:     0xf7fbf400      0x0000007b      0x000001c8      0x00000243
+(gdb) ni
+0x080491ca      19          int sum = swap_add(&arg1, &arg2);
+(gdb) ni
+20          int diff = arg1 - arg2;
+(gdb) ni
+0x080491d0      20          int diff = arg1 - arg2;
+(gdb) ni
+20          int diff = arg1 - arg2;
+(gdb) ni
+0x080491d5      20          int diff = arg1 - arg2;
+(gdb) ni
+21          return sum * diff;
+(gdb) i r ebp esp
+ebp            0xffffd408          0xffffd408
+esp            0xffffd3f8          0xffffd3f8
+(gdb) x/16wx $esp-16
+0xffffd3e8:     0xffffd408      0x080491c7      0xffffd3fc      0xffffd3f8
+0xffffd3f8:     0x0000007b      0x000001c8      0x0000014d      0x00000243
+0xffffd408:     0xffffd428      0x08049256      0xf7fbf400      0x0000007b
+0xffffd418:     0x000001c8      0x00000243      0x00000000      0xffffd440
+(gdb)
