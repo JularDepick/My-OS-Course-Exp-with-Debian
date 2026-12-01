@@ -1,0 +1,28 @@
+﻿*****------------------------->>>GDB使用方法<<<-------------------------*****
+》gdb调试步骤：
+gdb 可执行文件名
+l 显示源代码
+br 行号（设置断点如行19、13、7、15、20等），
+run（运行）
+s 单语句执行
+disas 函数名（查看该函数首地址）
+info registers（查看所有的寄存器）
+info register $ebp或$esp（查看ebp和esp值）
+x/24ub esp值或$esp（查看esp指向的24个字节数据） ，查看堆栈、内存等信息（详见教材附录B）
+x （，根据前一个的参数继续向后显示）
+》溢出攻击原理是利用objdump找到hacker函数的首地址，然后填入字符串中将ebp+4的返回地址覆盖，使outputs的返回地址转到hacker函数实现溢出攻击
+layout split 双屏显示汇编与C源码， clrl+x，再按a 退出。
+结合代码与当前堆栈的数据分析并绘制栈帧，参考教材p131的图9.
+注意：/*要使汇编代码显示0x804****的地址必须进行以下编译*
+》ubuntu：gcc -g -m32 -z execstack -fno-stack-protector -no-pie  源文件名.c -o 可执行文件名
+》centos: gcc -g -m32 -z execstack -fno-stack-protector  源文件名.c -o 可执行文件名
+》debian：gcc -g -m32 -z execstack -fno-stack-protector -no-pie -fno-pic 源文件名.c -o 可执行文件名
+// 带gdb调试 开堆栈 关闭堆栈保护 关闭地址空间随机化
+（新版本13不支持-m32,需要安装相应文件,命令如下(先开root 权限（su root）):
+ dpkg --add-architecture i386
+ apt update
+ apt install gcc g++ gcc-multilib g++-multilib libc6-dev-i386）
+（若gdb显示未找到命令，则开root权限，用apt install -y gdb 进行安装即可;若之前有安装中断的软件包（显示错误，有未依赖的满足关系），用apt --fix-broken install恢复。） 
+》gcc带调试编译与反汇编：gcc -g 源文件名.c -o 可执行文件名
+objdump  -d  可执行文件名
+（若gdb显示未找到命令，则开root权限，用apt install -y gdb 进行安装即可）
