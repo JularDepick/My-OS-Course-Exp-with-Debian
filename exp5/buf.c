@@ -1,15 +1,3 @@
-/* 实验5 第1部分：两个相邻数组之间的越界写
- *
- * 讲义原文 #define N 16。这里用 #ifndef 保留同一个默认值，
- * 第二次编译时用 -DN=8 覆盖，源码只有一份。
- *
- * 讲义原文的笔误按原意修正：补 #include <stdio.h>，变量 int I 改为 int i，
- * 收尾 puts("n") 补反斜杠，return o 改为 return 0。
- *
- * 编译：
- *   gcc -m32 -O0 -fno-stack-protector -z execstack -o buf16 buf.c
- *   gcc -m32 -O0 -fno-stack-protector -z execstack -DN=8 -o buf8 buf.c
- */
 #include <stdio.h>
 #include <string.h>
 
